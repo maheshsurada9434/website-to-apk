@@ -75,5 +75,12 @@ jobs:
           echo "${{ job.status }} run ${{ github.run_number }}" > /tmp/out/$A/STATUS.txt
           cd /tmp/out && git init -q -b builds && git add -A
           git -c user.name="Mahesh Surada" -c user.email="36591838+maheshsurada9434@users.noreply.github.com" commit -qm "$A build ${{ github.run_number }} (${{ job.status }})"
-          git fetch -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" builds 2>/dev/null && git merge -q --allow-unrelated-histories -X ours FETCH_HEAD -m merge 2>/dev/null || true
-          git push -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:builds || git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:builds
+          R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          # Several apps build at once: retry instead of force-pushing over another app's result
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q "$R" builds 2>/dev/null; then
+              git merge -q --allow-unrelated-histories -X ours FETCH_HEAD -m merge 2>/dev/null || true
+            fi
+            git push -q "$R" HEAD:builds && break
+            sleep $((i * 3))
+          done
