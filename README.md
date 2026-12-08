@@ -7,6 +7,7 @@ Turn any website into an Android app. Add one small file, push, and GitHub build
 | App | Website | Download |
 |---|---|---|
 | Puzzle Quest | navajowhite-heron-188716.hostingersite.com | [Latest APK](../../releases) |
+| Card Float | maheshsurada9434.github.io/card-float-planner | [Latest APK](../../releases) |
 
 ## Add a new app
 Create `apps/<short-name>/app.json`:

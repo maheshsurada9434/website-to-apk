@@ -1,0 +1,11 @@
+{
+  "name": "Card Float",
+  "id": "com.brandfactory.cardfloat",
+  "url": "https://maheshsurada9434.github.io/card-float-planner/",
+  "version": "1.0.0",
+  "mode": "auto",
+  "pullToRefresh": false,
+  "orientation": "portrait",
+  "themeColor": "#060a13",
+  "backgroundColor": "#060a13"
+}
